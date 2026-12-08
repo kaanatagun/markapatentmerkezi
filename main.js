@@ -105,6 +105,7 @@
   function tick(){document.querySelectorAll('[data-tz]').forEach(function(e){try{e.textContent=new Intl.DateTimeFormat(L==='ar'?'ar-u-nu-latn':L,{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:e.dataset.tz}).format(new Date())}catch(x){}});}
   tick();setInterval(tick,20000);
   document.querySelectorAll('[data-q]').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector('.tab[data-type="'+a.dataset.q+'"]');if(t)t.click();});});
+  var q=new URLSearchParams(location.search).get('q');if(q){var t=document.querySelector('.tab[data-type="'+q+'"]');if(t)t.click();}
 })();
 
 /* hizmetler: yurt içi / yurt dışı süzgeci */
